@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Véhicules disponibles - AutoLoc</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/autoloc.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container py-5">
+    <p class="eyebrow">NOTRE FLOTTE</p>
+    <h1>Véhicules disponibles</h1>
+
+    <form class="row g-2 my-4" method="get" th:action="@{/vehicules}">
+        <div class="col-md-9">
+            <input class="form-control" name="q" th:value="${q}"
+                   placeholder="Rechercher une marque ou un modèle">
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100" type="submit">
+                Rechercher
+            </button>
+        </div>
+    </form>
+
+    <div class="row g-4">
+        <div class="col-md-4" th:each="v : ${vehicules}">
+            <article class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <span class="badge bg-success">Disponible</span>
+                    <h2 class="h5 mt-3"
+                        th:text="|${v.marque} ${v.modele}|">Véhicule</h2>
+                    <p class="text-muted mb-1"
+                       th:text="${v.immatriculation}"></p>
+                    <p th:text="${v.categorie}"></p>
+                    <p class="fw-bold"
+                       th:text="|${v.tarifJournalier} € / jour|"></p>
+                    <a class="btn btn-outline-primary"
+                       th:href="@{/reservation/nouvelle/{id}(id=${v.idVehicule})}">
+                        Réserver
+                    </a>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-4"
+         th:if="${#lists.isEmpty(vehicules)}">
+        Aucun véhicule disponible pour cette recherche.
+    </div>
+</main>
+</body>
+</html>

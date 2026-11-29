@@ -37,7 +37,11 @@ public class Reservation {
     @ManyToOne(fetch = FetchType.LAZY)
     private Vehicule vehicule;
 
-    @OneToOne( mappedBy = "reservation", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OneToOne(
+            mappedBy = "reservation",
+            fetch = FetchType.LAZY,
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
     private Contrat contrat;
-
 }

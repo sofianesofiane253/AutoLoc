@@ -6,12 +6,10 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.FetchType;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Set;
+
 import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "equipement")
 @Getter
@@ -24,7 +22,7 @@ public class Equipement {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idEquipement;
 
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, unique = true, length = 100)
     private String libelle;
 
     @ManyToMany(mappedBy = "equipement", fetch = FetchType.LAZY)

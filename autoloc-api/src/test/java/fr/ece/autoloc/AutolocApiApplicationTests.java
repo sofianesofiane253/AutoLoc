@@ -1,3 +1,4 @@
+
 package fr.ece.autoloc;
 
 import org.junit.jupiter.api.Test;
@@ -9,5 +10,4 @@ class AutolocApiApplicationTests {
 	@Test
 	void contextLoads() {
 	}
-
 }

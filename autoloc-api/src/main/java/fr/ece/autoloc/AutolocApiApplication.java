@@ -1,3 +1,4 @@
+
 package fr.ece.autoloc;
 
 import org.springframework.boot.SpringApplication;
@@ -9,5 +10,4 @@ public class AutolocApiApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(AutolocApiApplication.class, args);
 	}
-
 }
